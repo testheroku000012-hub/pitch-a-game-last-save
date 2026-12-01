@@ -8,6 +8,9 @@ const line = `LAST SAVE: you are the final save file of a dead MMO, escorting it
 if (line.length < 1 || line.length > 140) {
   throw new Error(`Pitch must be 1-140 characters, got ${line.length}`);
 }
+if (/\n/.test(line) || line.trim().length === 0) {
+  throw new Error("Pitch must be a single non-blank line");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", line, "utf8");
